@@ -15,6 +15,13 @@ Rank artists by how many of your Spotify **Liked Songs** they have.
 - Next.js 15 (App Router) + TypeScript + Tailwind
 - Local-only personal tool — your tokens and cached data stay on your machine
 
+## Setup
+
+1. Create a Spotify app at https://developer.spotify.com/dashboard
+2. Add `http://localhost:3000/api/auth/callback` to the app's Redirect URIs.
+3. Copy `.env.example` to `.env.local` and fill in `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`.
+4. `pnpm install && pnpm dev`, then open `http://localhost:3000`.
+
 ## Status
 
 🚧 In design. See `docs/superpowers/specs/` for the design doc.
