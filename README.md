@@ -18,9 +18,9 @@ Rank artists by how many of your Spotify **Liked Songs** they have.
 ## Setup
 
 1. Create a Spotify app at https://developer.spotify.com/dashboard
-2. Add `http://localhost:3000/api/auth/callback` to the app's Redirect URIs.
+2. Add `http://127.0.0.1:3000/api/auth/callback` to the app's Redirect URIs. (Spotify removed `localhost` support in Nov 2025 — use the loopback IP.)
 3. Copy `.env.example` to `.env.local` and fill in `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`.
-4. `pnpm install && pnpm dev`, then open `http://localhost:3000`.
+4. `pnpm install && pnpm dev`, then open `http://127.0.0.1:3000` (NOT localhost — must match the redirect URI you registered).
 
 ## Status
 
