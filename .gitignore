@@ -2,7 +2,7 @@
 .superpowers/
 
 # Personal data and secrets
-data/
+/data/
 .env
 .env.local
 .env*.local
