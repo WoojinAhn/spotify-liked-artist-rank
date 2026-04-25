@@ -31,6 +31,8 @@ export default function RefreshButton({ mode, onDone, children }: Props) {
         return
       }
       onDone()
+    } catch (e) {
+      setError(`refresh failed: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
       setBusy(false)
     }

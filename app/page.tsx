@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Artist } from '@/lib/types'
 import ArtistList from '@/components/ArtistList'
 import ArtistDetail from '@/components/ArtistDetail'
@@ -17,7 +17,7 @@ export default function Page() {
   const [selected, setSelected] = useState<Artist | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  async function load() {
+  const load = useCallback(async () => {
     const res = await fetch('/api/data')
     if (!res.ok) {
       setError(`failed to load (${res.status})`)
@@ -26,11 +26,11 @@ export default function Page() {
     const json = (await res.json()) as DataResponse
     setData(json)
     setError(null)
-  }
+  }, [])
 
   useEffect(() => {
     load()
-  }, [])
+  }, [load])
 
   if (error) return <main className="p-6">{error}</main>
   if (!data) return <main className="p-6 text-zinc-400">loading…</main>

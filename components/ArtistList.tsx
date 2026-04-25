@@ -11,6 +11,13 @@ type Props = {
 
 export default function ArtistList({ artists, selected, onSelect }: Props) {
   const [query, setQuery] = useState('')
+
+  const rankById = useMemo(() => {
+    const m = new Map<string, number>()
+    artists.forEach((a, idx) => m.set(a.id, idx + 1))
+    return m
+  }, [artists])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return artists
@@ -21,6 +28,8 @@ export default function ArtistList({ artists, selected, onSelect }: Props) {
     <aside className="flex w-1/2 flex-col border-r border-zinc-800">
       <div className="border-b border-zinc-800 p-3">
         <input
+          aria-label="Search artists"
+          type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search artist…"
@@ -28,18 +37,19 @@ export default function ArtistList({ artists, selected, onSelect }: Props) {
         />
       </div>
       <ul className="flex-1 overflow-y-auto">
-        {filtered.map((a, i) => {
+        {filtered.map((a) => {
           const isSelected = selected?.id === a.id
           return (
             <li key={a.id}>
               <button
                 onClick={() => onSelect(a)}
+                aria-current={isSelected ? 'true' : undefined}
                 className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm hover:bg-zinc-900 ${
                   isSelected ? 'bg-emerald-950 text-emerald-300' : ''
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <span className="w-8 text-zinc-500">{i + 1}</span>
+                  <span className="w-8 text-zinc-500">{rankById.get(a.id)}</span>
                   <span>{a.name}</span>
                 </span>
                 <span className="text-emerald-500">{a.count}</span>
