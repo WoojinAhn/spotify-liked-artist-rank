@@ -12,7 +12,7 @@ Rank artists by how many of your Spotify **Liked Songs** they have.
 
 ## Stack
 
-- Next.js 15 (App Router) + TypeScript + Tailwind
+- Next.js 16 (App Router) + TypeScript + Tailwind 4
 - Local-only personal tool — your tokens and cached data stay on your machine
 
 ## Setup
@@ -24,4 +24,8 @@ Rank artists by how many of your Spotify **Liked Songs** they have.
 
 ## Status
 
-🚧 In design. See `docs/superpowers/specs/` for the design doc.
+✅ Working. Run `pnpm install && pnpm dev` after the Setup steps above.
+
+On first launch, click **Log in with Spotify** to authorize, then **Fetch my Liked Songs**. Subsequent visits read from the local cache; click **Refresh** to pull only newly liked tracks.
+
+See `docs/superpowers/specs/` for the design and `docs/superpowers/plans/` for the implementation plan.
