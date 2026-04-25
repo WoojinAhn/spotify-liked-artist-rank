@@ -23,7 +23,7 @@ Personal Next.js webapp that fetches your Spotify Liked Songs and ranks artists 
 
 ## Tech stack
 
-- Next.js 15 (App Router), React 19, TypeScript
+- Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4
 - pnpm
 - Spotify Web API via plain `fetch` (no SDK wrapper, fewer deps)
