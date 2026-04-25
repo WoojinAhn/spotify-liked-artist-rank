@@ -20,7 +20,8 @@ export default function Page() {
   const load = useCallback(async () => {
     const res = await fetch('/api/data')
     if (!res.ok) {
-      setError(`failed to load (${res.status})`)
+      const text = await res.text()
+      setError(text || `failed to load (${res.status})`)
       return
     }
     const json = (await res.json()) as DataResponse
@@ -32,7 +33,20 @@ export default function Page() {
     load()
   }, [load])
 
-  if (error) return <main className="p-6">{error}</main>
+  if (error) {
+    if (error.includes('Missing SPOTIFY_CLIENT_ID')) {
+      return (
+        <main className="mx-auto max-w-xl p-6">
+          <h1 className="text-lg font-semibold">Setup needed</h1>
+          <p className="mt-2 text-sm text-zinc-400">
+            Copy <code>.env.example</code> to <code>.env.local</code>, fill in your
+            Spotify app credentials, then restart <code>pnpm dev</code>.
+          </p>
+        </main>
+      )
+    }
+    return <main className="p-6">{error}</main>
+  }
   if (!data) return <main className="p-6 text-zinc-400">loading…</main>
 
   if (data.total === 0) {
