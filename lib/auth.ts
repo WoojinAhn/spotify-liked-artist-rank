@@ -45,7 +45,17 @@ async function refresh(refresh_token: string): Promise<{
     body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token }),
   })
   if (!res.ok) return null
-  return res.json()
+  const json = (await res.json()) as Partial<{
+    access_token: string
+    refresh_token: string
+    expires_in: number
+  }>
+  if (typeof json.access_token !== 'string' || typeof json.expires_in !== 'number') return null
+  return {
+    access_token: json.access_token,
+    refresh_token: json.refresh_token,
+    expires_in: json.expires_in,
+  }
 }
 
 export async function exchangeCode(code: string, redirect_uri: string): Promise<Tokens | null> {
@@ -62,10 +72,17 @@ export async function exchangeCode(code: string, redirect_uri: string): Promise<
     body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri }),
   })
   if (!res.ok) return null
-  const json = (await res.json()) as {
+  const json = (await res.json()) as Partial<{
     access_token: string
     refresh_token: string
     expires_in: number
+  }>
+  if (
+    typeof json.access_token !== 'string' ||
+    typeof json.refresh_token !== 'string' ||
+    typeof json.expires_in !== 'number'
+  ) {
+    return null
   }
   return {
     access_token: json.access_token,
